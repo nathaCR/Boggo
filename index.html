@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boggo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splashScreen" class="splash-screen" onclick="enterApp()">
+    <h1 class="splash-title">Boggo</h1>
+    <p class="splash-text">Tap anywhere to enter</p>
+  </div>
+
+  <!-- Main App -->
+  <div id="mainApp" class="container hidden">
+    <h1>Boggo</h1>
+    <button class="top-btn" onclick="goToSplash()">Exit</button>
+    <p class="subtitle">Study smarter. Track progress. Stay consistent.</p>
+
+    <div class="card">
+      <h2>Profile</h2>
+      <input type="text" id="userName" placeholder="Enter your name" />
+      <button onclick="saveUserName()">Save Name</button>
+      <p id="welcomeText" class="small-text"></p>
+    </div>
+
+    <div class="card">
+  <label for="noteTitle">Note Title</label>
+  <input type="text" id="noteTitle" placeholder="Enter note title" />
+
+  <label class="top-gap">Upload Notes File (.txt)</label>
+  <input type="file" id="fileInput" accept=".txt" />
+
+  <label for="notesInput" class="top-gap">Paste your notes</label>
+  <textarea id="notesInput" placeholder="Paste your study notes here..."></textarea>
+
+      <div class="button-group">
+        <button onclick="summarizeNotes()">Quick Summary</button>
+        <button onclick="generateQuestions()">Quick Questions</button>
+        <button onclick="getRealAI()">Real AI</button>
+        <button onclick="saveNotes()">Save Note</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Summary</h2>
+      <div id="summaryOutput" class="output-box">Your summary will appear here.</div>
+    </div>
+
+    <div class="card">
+      <h2>Questions</h2>
+      <div id="questionsOutput" class="output-box">Generated questions will appear here.</div>
+    </div>
+
+    <div class="card">
+      <h2>Study Timer</h2>
+      <input type="number" id="minutesInput" placeholder="Enter minutes" />
+      <div class="button-group">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resumeTimer()">Resume</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+      <div id="timerDisplay">Timer not started</div>
+    </div>
+
+    <div class="card">
+      <h2>Today's Performance</h2>
+      <p><strong>Total Study Minutes:</strong> <span id="totalMinutes">0</span></p>
+      <p><strong>Sessions Completed:</strong> <span id="sessionsCompleted">0</span></p>
+      <p><strong>Performance Level:</strong> <span id="performanceLevel">Not started</span></p>
+    </div>
+
+    <div class="card">
+      <h2>Weekly Progress Graph</h2>
+      <canvas id="studyChart" width="800" height="300"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Saved Notes</h2>
+      <select id="savedNotesDropdown" onchange="showSelectedNote()">
+        <option value="">Select a saved note</option>
+      </select>
+
+      <div id="selectedNoteDisplay" class="output-box top-gap">
+        Selected note will appear here.
+      </div>
+
+      <div class="button-group">
+        <button onclick="loadNoteForEdit()">Edit Selected</button>
+        <button onclick="updateSelectedNote()">Update Note</button>
+        <button onclick="deleteSelectedNote()">Delete Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
